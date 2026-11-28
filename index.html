@@ -24,19 +24,21 @@
   <p class="sub">푸른 하늘, 구름, 초록 언덕, 풍차, 구불구불한 노란 길, 그리고 그 길을 달리는 마차. 하나의 장면을 Python, Motion Canvas, Three.js, Blender로 각각 제작해 4분할로 비교한 영상입니다. Claude Opus 5.5 (Claude Code)가 도구별로 직접 제작했습니다.</p>
 
   <div class="tabs">
-    <button data-src="final_v4.mp4" class="active">v4 - 장식 요소 제거</button>
+    <button data-src="final_v5.mp4" class="active">v5 - 전 칸 정리 완료</button>
+    <button data-src="final_v4.mp4">v4 - 장식 요소 제거</button>
     <button data-src="final_v3.mp4">v3 - 마차와 새 떼</button>
     <button data-src="final_v2.mp4">v2 - 모션 보강</button>
     <button data-src="final_v1.mp4">v1 - 첫 제작</button>
   </div>
-  <video id="player" src="final_v4.mp4" controls autoplay muted loop playsinline></video>
+  <video id="player" src="final_v5.mp4" controls autoplay muted loop playsinline></video>
 
   <section class="note">
     <h2>버전별 차이</h2>
     <p><b>v1</b> - 첫 제작. Motion Canvas 칸이 렌더링 버그로 완전히 정지 상태였고 전체 모션이 약했습니다.<br>
     <b>v2</b> - 칸별 이벤트 추가 (파동 링과 새 떼, 점선 경로와 탄성 팝업, 카메라 swoop, 주황 큐브와 흰 리본). 그래도 느린 확대 위주라 정적으로 느껴졌습니다.<br>
     <b>v3</b> - 전 칸에 길을 따라 달리는 말 마차와 하늘을 가로지르는 새 떼를 추가하고, 풍차 날개에 빨간 팁을 붙여 회전이 눈에 읽히게 했습니다. 초당 화면 변화율 실측 최소 9.8~19.3%.<br>
-    <b>v4</b> - 장면 위 장식 요소를 제거한 최종 다듬질. Python 칸의 파동 링, Motion Canvas 칸의 점선 경로와 화살표, 그래프 팝업, WHOOSH 텍스트를 뺐습니다.</p>
+    <b>v4</b> - 장면 위 장식 요소를 제거한 다듬질. Python 칸의 파동 링, Motion Canvas 칸의 점선 경로와 화살표, 그래프 팝업, WHOOSH 텍스트를 뺐습니다.<br>
+    <b>v5</b> - 나머지 칸까지 정리한 최종판. Three.js 칸의 빛줄기와 Blender 칸의 주황 큐브, 흰 리본까지 제거해 네 칸 모두 장면 자체의 움직임만 남겼습니다.</p>
     <h2>제작 방식</h2>
     <p>Python 칸은 Pillow로 프레임을 손그림 스타일로 그리고, Motion Canvas 칸은 실제 Motion Canvas 프로젝트를 렌더링했으며, Three.js 칸은 WebGL 장면을 프레임별로 캡처하고, Blender 칸은 Blender 5.2 EEVEE로 실제 렌더링했습니다. 사양은 1280x720, 24fps, 8초입니다.</p>
   </section>
