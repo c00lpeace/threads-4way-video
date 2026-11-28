@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같은 장면, 4가지 도구 - Python / Motion Canvas / Three.js / Blender</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; margin: 0; background: #101418; color: #e8ecef; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  p.sub { color: #9fb0bd; margin: 0 0 20px; font-size: 14px; }
+  video { width: 100%; border-radius: 10px; background: #000; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 12px; flex-wrap: wrap; }
+  .tabs button { background: #1d252d; color: #cfd8de; border: 1px solid #33404b; border-radius: 999px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
+  .tabs button.active { background: #2f6fed; border-color: #2f6fed; color: #fff; }
+  section.note { margin-top: 24px; font-size: 14px; line-height: 1.7; color: #c3ced6; }
+  section.note h2 { font-size: 16px; color: #e8ecef; margin: 18px 0 6px; }
+  code { background: #1d252d; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>같은 장면, 4가지 도구로 만들기</h1>
+  <p class="sub">푸른 하늘, 구름, 초록 언덕, 풍차, 구불구불한 노란 길, 그리고 그 길을 달리는 마차. 하나의 장면을 Python, Motion Canvas, Three.js, Blender로 각각 제작해 4분할로 비교한 영상입니다. Claude Opus 5.5 (Claude Code)가 도구별로 직접 제작했습니다.</p>
+
+  <div class="tabs">
+    <button data-src="final_v3.mp4" class="active">v3 - 마차와 새 떼</button>
+    <button data-src="final_v2.mp4">v2 - 모션 보강</button>
+    <button data-src="final_v1.mp4">v1 - 첫 제작</button>
+  </div>
+  <video id="player" src="final_v3.mp4" controls autoplay muted loop playsinline></video>
+
+  <section class="note">
+    <h2>버전별 차이</h2>
+    <p><b>v1</b> - 첫 제작. Motion Canvas 칸이 렌더링 버그로 완전히 정지 상태였고 전체 모션이 약했습니다.<br>
+    <b>v2</b> - 칸별 이벤트 추가 (파동 링과 새 떼, 점선 경로와 탄성 팝업, 카메라 swoop, 주황 큐브와 흰 리본). 그래도 느린 확대 위주라 정적으로 느껴졌습니다.<br>
+    <b>v3</b> - 전 칸에 길을 따라 달리는 말 마차와 하늘을 가로지르는 새 떼를 추가하고, 풍차 날개에 빨간 팁을 붙여 회전이 눈에 읽히게 했습니다. 초당 화면 변화율 실측 최소 9.8~19.3%.</p>
+    <h2>제작 방식</h2>
+    <p>Python 칸은 Pillow로 프레임을 손그림 스타일로 그리고, Motion Canvas 칸은 실제 Motion Canvas 프로젝트를 렌더링했으며, Three.js 칸은 WebGL 장면을 프레임별로 캡처하고, Blender 칸은 Blender 5.2 EEVEE로 실제 렌더링했습니다. 사양은 1280x720, 24fps, 8초입니다.</p>
+  </section>
+</main>
+<script>
+  const player = document.getElementById('player');
+  document.querySelectorAll('.tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      player.src = btn.dataset.src;
+      player.play();
+    });
+  });
+</script>
+</body>
+</html>
